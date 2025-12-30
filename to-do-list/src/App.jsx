@@ -1,65 +1,30 @@
-import { useState } from "react";
+import "./styles.css";
+import data from "./db.json";
+import Edit from "./Edit";
+import Home from "./Home";
+import Add from "./Add";
+import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
+import { useEffect, useState } from "react";
+export default function App() {
+  const [students, setStudents] = useState(data.students);
 
-function App()
-{
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route
+          path="/"
+          element={<Home students={students} setStudents={setStudents} />}
+        />
+        <Route
+          path="/edit/:id"
+          element={<Edit students={students} setStudents={setStudents} />}
+        />
 
-  const [todo,setTodo]=useState("")
-
-  const [todolist,setTodolist]=useState([])
-
-  const addTodo=()=>{
-
-    if(todo.trim()!=="")
-    {
-      setTodolist([...todolist,{id:Date.now(),text:todo,completed:false}]
-
-      )
-      setTodo("");
-    }
-  }
-
-  const toggleComplete=(id)=>{
-    setTodolist(
-      todolist.map((item)=>
-      item.id===id?{...item,completed:!item.completed}:item)
-    )
-
-  }
-
-  const deleteTask=(event,id)=>{
-    event.stopPropagation()
-    setTodolist(
-      todolist.filter((item)=>item.id!==id)
-    )
-  }
-  return(
-    <>
-    
-      <div className="app-container">
-        <h1>To-do-List</h1>
-        <div className="input-container">
-          <input type="text" placeholder="Add new task..."
-          value={todo} 
-          onChange={(event)=>setTodo(event.target.value)}></input>
-
-          <button className="add-btn"onClick={addTodo}>Add</button>
-        </div>
-        <ul className="todo-list">
-          {
-            todolist.map((item)=>(
-              <li key={item.id} onClick={()=>toggleComplete(item.id)}
-              style={{cursor:"pointer",
-              textDecoration:item.completed?"line-through":"none",
-              color:item.completed?"gray":"black "}}>
-                <span>{item.text}</span>
-                <button
-                className="del-btn" onClick={(event)=>deleteTask(event,item.id)}>Delete</button>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-    </>
+        <Route
+          path="/add"
+          element={<Add students={students} setStudents={setStudents} />}
+        />
+      </Routes>
+    </BrowserRouter>
   );
 }
-export default App
